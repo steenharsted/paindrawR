@@ -58,9 +58,9 @@ for the terminology (pdr_tibble, pdr_list, pdr_drawing).
 ``` r
 pdr_example_data |> pdr_implode_xy()
 #> # A tibble: 1 × 2
-#>   id                                  pdr_data         
-#>   <chr>                               <list>           
-#> 1 imploded_2026-11-24 13:59:03.007712 <named list [11]>
+#>   id                                 pdr_data         
+#>   <chr>                              <list>           
+#> 1 imploded_2026-11-29 18:27:37.47118 <named list [11]>
 
 # Compare plots of three original drawings and the imploded drawing
 bg <- pdr_example_file("bg_zealand.png")
