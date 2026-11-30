@@ -18,7 +18,8 @@
 #'   `template_md5` and `strokes`, where each stroke has `stroke_id`,
 #'   `draw_input_type`, `tool`, `color`, `line_width`, `spray_density`,
 #'   `spray_radius`, `alpha`, `scale_factor`, `device_pixel_ratio` and
-#'   `points` (`[x, y]` pairs).
+#'   `points` (`[x, y]` pairs). Coordinates must be within the canvas:
+#'   `0 <= x <= width` and `0 <= y <= height`.
 #' * Old format (v0.3): no `schema_version`, but the keys `v`, `id`, `w`, `h`
 #'   and `s`. Fields: `id`, `v`, `w`, `h`, `units`, `tpl`, `app`, `ts` and `s`
 #'   (strokes, with `strokeId`, `drawInputType`, `tool`, `lineWidth`, `color`,
@@ -147,7 +148,9 @@ pdr_import_json <- function(files) {
               NULL
             }
           )
-          if (is.null(drawing)) drawing <- list()
+          if (is.null(drawing)) {
+            drawing <- list()
+          }
           result <- c(result, list(drawing))
         }
       }
@@ -182,7 +185,11 @@ detect_json_schema <- function(parsed) {
   }
   if (!is.null(parsed$schema_version)) {
     version <- parsed$schema_version
-    if (is.character(version) && length(version) == 1 && grepl("^1\\.[0-9]+$", version)) {
+    if (
+      is.character(version) &&
+        length(version) == 1 &&
+        grepl("^1\\.[0-9]+$", version)
+    ) {
       return("1.0")
     }
     return(NA_character_)
@@ -237,8 +244,15 @@ parse_json_v0_3 <- function(parsed, file) {
 # Parser for schema 1.0 (see schema/paindraw_schema_1.0.json)
 parse_json_v1_0 <- function(parsed, file) {
   required <- c(
-    "module_version", "app", "drawing_id", "timestamp", "width", "height",
-    "units", "template_file", "strokes"
+    "module_version",
+    "app",
+    "drawing_id",
+    "timestamp",
+    "width",
+    "height",
+    "units",
+    "template_file",
+    "strokes"
   )
   missing_fields <- setdiff(required, names(parsed))
   if (length(missing_fields) > 0) {
@@ -246,15 +260,51 @@ parse_json_v1_0 <- function(parsed, file) {
   }
   s <- parsed$strokes
   stroke_fields <- c(
-    "stroke_id", "draw_input_type", "tool", "color", "line_width",
-    "spray_density", "spray_radius", "alpha", "scale_factor",
-    "device_pixel_ratio", "points"
+    "stroke_id",
+    "draw_input_type",
+    "tool",
+    "color",
+    "line_width",
+    "spray_density",
+    "spray_radius",
+    "alpha",
+    "scale_factor",
+    "device_pixel_ratio",
+    "points"
   )
   if (NROW(s) > 0 && !all(stroke_fields %in% names(s))) {
     stop(
       "missing stroke field(s): ",
       paste(setdiff(stroke_fields, names(s)), collapse = ", ")
     )
+  }
+  for (i in seq_len(NROW(s))) {
+    coords <- s$points[[i]]
+    if (is.null(dim(coords))) {
+      coords <- matrix(coords, ncol = 2, byrow = TRUE)
+    }
+    invalid <- which(
+      coords[, 1] < 0 |
+        coords[, 1] > parsed$width |
+        coords[, 2] < 0 |
+        coords[, 2] > parsed$height
+    )
+    if (length(invalid) > 0) {
+      j <- invalid[[1]]
+      stop(
+        "stroke ",
+        s$stroke_id[[i]],
+        " has point [",
+        coords[j, 1],
+        ", ",
+        coords[j, 2],
+        "] outside canvas bounds (0 <= x <= ",
+        parsed$width,
+        ", 0 <= y <= ",
+        parsed$height,
+        ")"
+      )
+    }
   }
   strokes <- if (NROW(s) == 0) {
     NULL

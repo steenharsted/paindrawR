@@ -210,6 +210,17 @@ test_that("a valid drawing without strokes gives zero-row tibbles", {
 
 new_fixture <- function(name) test_path("fixtures", "json", name)
 
+new_v1_0_with_points <- function(points) {
+  raw <- jsonlite::fromJSON(new_fixture("1.0_pen.json"))
+  raw$strokes$points[[3]] <- points
+  file <- withr::local_tempfile(
+    fileext = ".json",
+    .local_envir = parent.frame()
+  )
+  jsonlite::write_json(raw, file, auto_unbox = TRUE, digits = NA)
+  file
+}
+
 test_that("the schema is detected from the parsed content", {
   expect_equal(detect_json_schema(list(schema_version = "1.0")), "1.0")
   expect_equal(detect_json_schema(list(schema_version = "1.3")), "1.0")
@@ -262,7 +273,12 @@ test_that("the schema 1.0 example file imports with the right types", {
   expect_type(drawing$.points$.index, "integer")
   expect_type(drawing$.strokes$.index, "integer")
   expect_setequal(drawing$.points$.index, drawing$.strokes$.index)
-  expect_true(pdr_match(res, action = "eval", as = "pdr_tibble", mode = "validate"))
+  expect_true(pdr_match(
+    res,
+    action = "eval",
+    as = "pdr_tibble",
+    mode = "validate"
+  ))
 })
 
 test_that("pen strokes and single-point strokes are handled in schema 1.0", {
@@ -273,13 +289,20 @@ test_that("pen strokes and single-point strokes are handled in schema 1.0", {
   expect_equal(is.na(drawing$.strokes$.spray_radius), c(FALSE, TRUE, FALSE))
   expect_type(drawing$.strokes$.point_density, "integer")
   expect_equal(sum(drawing$.points$.index == 3), 1)
-  expect_equal(drawing$.points$.y[drawing$.points$.index == 3], drawing$.height - 20L)
+  expect_equal(
+    drawing$.points$.y[drawing$.points$.index == 3],
+    drawing$.height - 20L
+  )
 })
 
 test_that("a schema 1.0 drawing without strokes gives zero-row tibbles", {
   expect_no_warning(res <- pdr_import_json(new_fixture("1.0_empty.json")))
   drawing <- res$pdr_data[[1]]
-  empty_old <- pdr_import_json(test_path("fixtures", "json", "empty_palmar.json"))$pdr_data[[1]]
+  empty_old <- pdr_import_json(test_path(
+    "fixtures",
+    "json",
+    "empty_palmar.json"
+  ))$pdr_data[[1]]
 
   expect_equal(res$id, "PID-empty")
   expect_equal(drawing$.points, empty_old$.points)
@@ -299,12 +322,19 @@ test_that("an unrecognised format or schema version gives a placeholder row", {
     "not a recognised paindraw JSON format"
   )
   res <- suppressWarnings(
-    pdr_import_json(c(other, new_fixture("2.0_unsupported.json"), json_fixture(1)))
+    pdr_import_json(c(
+      other,
+      new_fixture("2.0_unsupported.json"),
+      json_fixture(1)
+    ))
   )
   expect_equal(nrow(res), 3)
   expect_identical(res$pdr_data[[1]], list())
   expect_identical(res$pdr_data[[2]], list())
-  expect_identical(res$id, c(NA_character_, NA_character_, "PID4193-R1F-palmar-E13885-I1"))
+  expect_identical(
+    res$id,
+    c(NA_character_, NA_character_, "PID4193-R1F-palmar-E13885-I1")
+  )
 })
 
 test_that("a schema 1.0 file missing required fields warns and gives a placeholder", {
@@ -312,4 +342,37 @@ test_that("a schema 1.0 file missing required fields warns and gives a placehold
   writeLines('{"schema_version": "1.0", "strokes": []}', broken)
   expect_warning(res <- pdr_import_json(broken), "missing field")
   expect_identical(res$pdr_data[[1]], list())
+})
+
+test_that("schema 1.0 coordinates outside the canvas give a placeholder", {
+  invalid_points <- list(
+    c(625L, 20L),
+    c(10L, 721L),
+    c(-1L, 20L),
+    c(10L, -1L)
+  )
+
+  for (point in invalid_points) {
+    bad <- new_v1_0_with_points(point)
+    expect_snapshot(
+      res <- pdr_import_json(c(bad, new_fixture("1.0_pen.json"))),
+      transform = \(x) gsub(bad, "<file>", x, fixed = TRUE)
+    )
+    expect_identical(res$pdr_data[[1]], list())
+    expect_equal(res$id, c(NA_character_, "PID-pen"))
+  }
+})
+
+test_that("schema 1.0 coordinates on canvas boundaries are accepted", {
+  boundary <- new_v1_0_with_points(matrix(
+    c(0L, 0L, 624L, 720L),
+    ncol = 2,
+    byrow = TRUE
+  ))
+
+  expect_no_warning(res <- pdr_import_json(boundary))
+  points <- res$pdr_data[[1]]$.points
+  points <- points[points$.index == 3, ]
+  expect_equal(points$.x, c(0L, 624L))
+  expect_equal(points$.y, c(720L, 0L))
 })

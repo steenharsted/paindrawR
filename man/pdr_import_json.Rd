@@ -36,7 +36,8 @@ mixed in one call:
 \code{template_md5} and \code{strokes}, where each stroke has \code{stroke_id},
 \code{draw_input_type}, \code{tool}, \code{color}, \code{line_width}, \code{spray_density},
 \code{spray_radius}, \code{alpha}, \code{scale_factor}, \code{device_pixel_ratio} and
-\code{points} (\verb{[x, y]} pairs).
+\code{points} (\verb{[x, y]} pairs). Coordinates must be within the canvas:
+\verb{0 <= x <= width} and \verb{0 <= y <= height}.
 \item Old format (v0.3): no \code{schema_version}, but the keys \code{v}, \code{id}, \code{w}, \code{h}
 and \code{s}. Fields: \code{id}, \code{v}, \code{w}, \code{h}, \code{units}, \code{tpl}, \code{app}, \code{ts} and \code{s}
 (strokes, with \code{strokeId}, \code{drawInputType}, \code{tool}, \code{lineWidth}, \code{color},
