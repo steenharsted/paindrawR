@@ -3,7 +3,7 @@ pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   paindrawR: paindrawR.html
-last_built: 2026-11-30T09:04Z
+last_built: 2026-12-01T11:13Z
 urls:
   reference: https://steenharsted.github.io/paindrawR/reference
   article: https://steenharsted.github.io/paindrawR/articles
