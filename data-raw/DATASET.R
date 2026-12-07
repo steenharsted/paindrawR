@@ -5,7 +5,7 @@
 # Generate some demo data of anatomical regions from full body outline/template
 ###pdr_d <- tibble::tibble(.id=as.integer(), .strokes=list(), .points=list())
 pdr_xa <- list()
-for (c in fs::dir_ls("data-raw/regions_of_full_body_template/")) {
+for (c in fs::dir_ls("data-raw/regions_mird_template/")) {
   d <- read.csv(c, sep = ";", header = FALSE)
   pdr_xa[[length(pdr_xa) + 1]] <- list(
     .id = as.character(fs::path_ext_remove(fs::path_file(c))),
@@ -47,7 +47,7 @@ var_name <- "pdr_stencil_full_body"
 assign(var_name, pdr_xa)
 do.call(
   save,
-  list(var_name, file = "data/pdr_stencil_full_body.rda", compress = "bzip2")
+  list(var_name, file = "data/pdr_stencil_mird.rda", compress = "bzip2")
 )
 
 
