@@ -5,13 +5,14 @@
 \alias{pdr_stencil_spiral}
 \title{Stencils for the Archimedes spiral drawing test}
 \format{
-A pdr_tibble (tibble) with 7 rows and 2 columns:
+A pdr_tibble (tibble) with 8 rows and 2 columns:
 \describe{
 \item{pdr_data}{pdr_list column with one pdr_drawing per stencil,
 including \code{.rgba}, \code{.stencil} and \code{.stencil_inverted} (see
 \code{\link[=pdr_add_stencil]{pdr_add_stencil()}}).}
 \item{id}{Character. Stencil name: \code{"spiral_0"} (the template spiral),
-\code{"spiral_1"} to \code{"spiral_3"} (individual regions), and
+\code{"spiral_1"} to \code{"spiral_3"} (individual regions),
+\code{"spiral_out"} (everything outside region 3), and
 \code{"spiral_1_and_below"} to \code{"spiral_3_and_below"} (cumulative regions).}
 }
 }
@@ -25,7 +26,8 @@ pdr_stencil_spiral
 Stencils for quantifying a drawn Archimedes spiral, as used in the
 well-known spiral drawing test for Parkinson's disease. Pixels drawn outside
 the template spiral are stratified by their distance from it into regions
-1, 2 and 3, which can then be quantified with \code{\link[=pdr_summarize_rgba]{pdr_summarize_rgba()}}.
+1, 2 and 3, plus a region \code{spiral_out} covering everything farther away.
+These can then be quantified with \code{\link[=pdr_summarize_rgba]{pdr_summarize_rgba()}}.
 }
 \details{
 The template spiral is \code{spiral_0}. Regions 1 to 3 are progressively wider
@@ -33,7 +35,8 @@ bands around it, so the further a pixel is from the template, the higher the
 region number. Each region is provided both as a band on its own
 (\code{spiral_1}, \code{spiral_2}, \code{spiral_3}) and cumulatively, including all regions
 below it (\code{spiral_1_and_below}, \code{spiral_2_and_below},
-\code{spiral_3_and_below}). The matching background image is \code{bg_spiral.png} in
+\code{spiral_3_and_below}). \code{spiral_out} is the remainder of the image outside
+region 3. The matching background image is \code{bg_spiral.png} in
 \code{system.file("extdata", package = "paindrawR")}.
 
 The stencil approach to quantifying spiral drawings is specific to

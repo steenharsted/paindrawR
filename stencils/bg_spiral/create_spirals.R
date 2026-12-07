@@ -8,6 +8,8 @@
 
 # Genereate coords for spiral
 library(tidyverse)
+library(devtools)
+load_all()
 
 # for some fixed real a, b
 a <- 2
@@ -108,6 +110,29 @@ ggsave(
   units = "px"
 )
 
+# Make one with 100% coverage
+spiral_99 <- ggplot(df, aes(x, y)) +
+  geom_rect(
+    xmin = -65,
+    ymin = -70,
+    xmax = 75,
+    ymax = 65,
+    col = 'black',
+    fill = "black"
+  ) +
+  coord_equal(xlim = c(-65, 75), ylim = c(-70, 65)) +
+  theme_void()
+
+spiral_99
+
+# Save it as the background
+ggsave(
+  filename = "stencils/bg_spiral/spiral_99.png",
+  plot = spiral_99,
+  width = 500,
+  height = 500,
+  units = "px"
+)
 
 # Create Stencils
 ## We import the .pngs and subtract the preceding stencils from each other
@@ -128,7 +153,7 @@ pdr_stencil_scaffold <- pdr_stencil_scaffold |>
 
 # Tjeck stencils
 pdr_stencil_scaffold |>
-  pdr_plot_stencil()
+  pdr_plot_stencil(include_id = TRUE)
 
 
 # Now we load the .pngs again
@@ -136,7 +161,7 @@ pdr_stencil_scaffold |>
 pdr_stencil_spiral <- pdr_import_png(paste0("stencils/bg_spiral/", files))
 
 
-for (i in 1:3) {
+for (i in 1:4) {
   pdr_stencil_spiral[1 + i, ] <- pdr_stencil_spiral[1 + i, ] |>
     mutate(
       pdr_data = pdr_modify_rgba(
@@ -154,6 +179,8 @@ pdr_stencil_spiral <- pdr_stencil_spiral |>
   )
 
 
+pdr_stencil_spiral |> pdr_plot_stencil(include_id = TRUE)
+
 # Finally we add scaffold stencils and rename them
 # They include the stecils from the regions below
 
@@ -162,16 +189,22 @@ pdr_stencil_scaffold <- pdr_stencil_scaffold |>
     id = paste0("spiral_", row_number() - 1, "_and_below")
   ) |>
   filter_out(row_number() == 1) |>
+  filter_out(row_number() == max(row_number())) |>
   mutate(
     pdr_data = pdr_put_info(pdr_data, id, ".id")
   )
 
+pdr_stencil_spiral <- pdr_stencil_spiral |>
+  mutate(
+    id = if_else(row_number() == max(row_number()), "spiral_out", id),
+    pdr_data = pdr_put_info(pdr_data, id, ".id")
+  )
 
 pdr_stencil_spiral <- pdr_stencil_spiral |>
   full_join(pdr_stencil_scaffold)
 
 
-pdr_stencil_spiral |> pdr_plot_stencil()
+pdr_stencil_spiral |> pdr_plot_stencil(include_id = TRUE)
 
 
 usethis::use_data(pdr_stencil_spiral, overwrite = TRUE, compress = "bzip2")
