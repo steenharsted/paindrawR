@@ -5,6 +5,7 @@
 <url><loc>https://steenharsted.github.io/paindrawR/articles/paindrawR.html</loc></url>
 <url><loc>https://steenharsted.github.io/paindrawR/authors.html</loc></url>
 <url><loc>https://steenharsted.github.io/paindrawR/index.html</loc></url>
+<url><loc>https://steenharsted.github.io/paindrawR/news/index.html</loc></url>
 <url><loc>https://steenharsted.github.io/paindrawR/reference/index.html</loc></url>
 <url><loc>https://steenharsted.github.io/paindrawR/reference/paindrawR-package.html</loc></url>
 <url><loc>https://steenharsted.github.io/paindrawR/reference/pdr_add_rgba.html</loc></url>
@@ -29,7 +30,8 @@
 <url><loc>https://steenharsted.github.io/paindrawR/reference/pdr_plot_stencil.html</loc></url>
 <url><loc>https://steenharsted.github.io/paindrawR/reference/pdr_plot_xy.html</loc></url>
 <url><loc>https://steenharsted.github.io/paindrawR/reference/pdr_put_info.html</loc></url>
-<url><loc>https://steenharsted.github.io/paindrawR/reference/pdr_stencil_full_body.html</loc></url>
+<url><loc>https://steenharsted.github.io/paindrawR/reference/pdr_stencil_mird.html</loc></url>
+<url><loc>https://steenharsted.github.io/paindrawR/reference/pdr_stencil_spiral.html</loc></url>
 <url><loc>https://steenharsted.github.io/paindrawR/reference/pdr_summarize_rgba.html</loc></url>
 <url><loc>https://steenharsted.github.io/paindrawR/roadmap.html</loc></url>
 </urlset>

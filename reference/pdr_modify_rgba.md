@@ -63,7 +63,7 @@ pdr_modify_rgba(
 
   - a pdr_list in which every pdr_drawing has a `.stencil` element (see
     [`pdr_add_stencil()`](https://steenharsted.github.io/paindrawR/reference/pdr_add_stencil.md)),
-    e.g. `pdr_stencil_full_body$pdr_data`.
+    e.g. `pdr_stencil_mird$pdr_data`.
 
   The length must be 1 (the stencil is used for every drawing) or equal
   to the length of `pdr_list` (stencils are paired with drawings by
@@ -99,7 +99,7 @@ pdr_example_data[1:2, ] |>
     pdr_data = pdr_add_rgba(pdr_data) |>
       pdr_modify_rgba(
         op = "apply_stencil",
-        stencil = pdr_stencil_full_body$pdr_data[1]
+        stencil = pdr_stencil_mird$pdr_data[1]
       )
   ) |>
   pdr_plot_rgba()

@@ -45,7 +45,8 @@ mixed in one call:
   `template_file`, `template_md5` and `strokes`, where each stroke has
   `stroke_id`, `draw_input_type`, `tool`, `color`, `line_width`,
   `spray_density`, `spray_radius`, `alpha`, `scale_factor`,
-  `device_pixel_ratio` and `points` (`[x, y]` pairs).
+  `device_pixel_ratio` and `points` (`[x, y]` pairs). Coordinates must
+  be within the canvas: `0 <= x <= width` and `0 <= y <= height`.
 
 - Old format (v0.3): no `schema_version`, but the keys `v`, `id`, `w`,
   `h` and `s`. Fields: `id`, `v`, `w`, `h`, `units`, `tpl`, `app`, `ts`

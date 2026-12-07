@@ -29,6 +29,7 @@ stencils (e.g. body regions) so that statistics are computed per region."></head
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/paindrawR.html">Get started</a></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/steenharsted/paindrawR/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
@@ -112,7 +113,7 @@ all drawn pixels. Use e.g. <code>c(0.5, 1)</code> to restrict to heavily drawn p
 <dt id="arg-stencils">stencils<a class="anchor" aria-label="anchor" href="#arg-stencils"></a></dt>
 <dd><p>Optional pdr_list in which each element has a <code>.stencil</code>
 (a height x width matrix of 0/1) and an <code>.id</code>, e.g. the list-column
-<code>pdr_stencil_full_body$pdr_data</code> or a list built with <code><a href="pdr_add_stencil.html">pdr_add_stencil()</a></code>. Each stencil is applied
+<code>pdr_stencil_mird$pdr_data</code> or a list built with <code><a href="pdr_add_stencil.html">pdr_add_stencil()</a></code>. Each stencil is applied
 (multiplied) to the alpha channel of every drawing before summarising, so
 the stencil dimensions must match the drawings. Defaults to <code>NULL</code>
 (no stencil). Note that this is deliberately plural and differs from
@@ -198,7 +199,7 @@ terms pdr_drawing, pdr_list and pdr_tibble, see <code><a href="pdr_match.html">p
 <span class="r-in"><span><span class="fu">pdr_summarize_rgba</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="va">pd</span>,</span></span>
 <span class="r-in"><span>  summary_stat <span class="op">=</span> <span class="st">"px"</span>,</span></span>
-<span class="r-in"><span>  stencils <span class="op">=</span> <span class="va">pdr_stencil_full_body</span><span class="op">$</span><span class="va">pdr_data</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span></span></span>
+<span class="r-in"><span>  stencils <span class="op">=</span> <span class="va">pdr_stencil_mird</span><span class="op">$</span><span class="va">pdr_data</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 50 × 8</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    id              pdr_data     sex     age duration  pain pdr_data_Back_head_px</span>

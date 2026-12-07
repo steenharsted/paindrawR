@@ -19,6 +19,7 @@ them into a pdr_tibble (see pdr_match() for the terminology)."></head><body>
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/paindrawR.html">Get started</a></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/steenharsted/paindrawR/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
@@ -74,7 +75,8 @@ mixed in one call:</p><ul><li><p>Schema 1.0 (see <code>schema/paindraw_schema_1.
 <code>template_md5</code> and <code>strokes</code>, where each stroke has <code>stroke_id</code>,
 <code>draw_input_type</code>, <code>tool</code>, <code>color</code>, <code>line_width</code>, <code>spray_density</code>,
 <code>spray_radius</code>, <code>alpha</code>, <code>scale_factor</code>, <code>device_pixel_ratio</code> and
-<code>points</code> (<code>[x, y]</code> pairs).</p></li>
+<code>points</code> (<code>[x, y]</code> pairs). Coordinates must be within the canvas:
+<code>0 &lt;= x &lt;= width</code> and <code>0 &lt;= y &lt;= height</code>.</p></li>
 <li><p>Old format (v0.3): no <code>schema_version</code>, but the keys <code>v</code>, <code>id</code>, <code>w</code>, <code>h</code>
 and <code>s</code>. Fields: <code>id</code>, <code>v</code>, <code>w</code>, <code>h</code>, <code>units</code>, <code>tpl</code>, <code>app</code>, <code>ts</code> and <code>s</code>
 (strokes, with <code>strokeId</code>, <code>drawInputType</code>, <code>tool</code>, <code>lineWidth</code>, <code>color</code>,

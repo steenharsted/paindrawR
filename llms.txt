@@ -307,8 +307,10 @@ Premade stencils to aid in image analysis
   : Implode the stencils of multiple pain drawings into one
 - [`pdr_plot_stencil()`](https://steenharsted.github.io/paindrawR/reference/pdr_plot_stencil.md)
   : Plot stencil data
-- [`pdr_stencil_full_body`](https://steenharsted.github.io/paindrawR/reference/pdr_stencil_full_body.md)
+- [`pdr_stencil_mird`](https://steenharsted.github.io/paindrawR/reference/pdr_stencil_mird.md)
   : Anatomical regions of the full body template, with stencils
+- [`pdr_stencil_spiral`](https://steenharsted.github.io/paindrawR/reference/pdr_stencil_spiral.md)
+  : Stencils for the Archimedes spiral drawing test
 
 ## Example data
 

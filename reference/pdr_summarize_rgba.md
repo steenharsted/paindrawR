@@ -70,7 +70,7 @@ pdr_summarize_rgba(
 
   Optional pdr_list in which each element has a `.stencil` (a height x
   width matrix of 0/1) and an `.id`, e.g. the list-column
-  `pdr_stencil_full_body$pdr_data` or a list built with
+  `pdr_stencil_mird$pdr_data` or a list built with
   [`pdr_add_stencil()`](https://steenharsted.github.io/paindrawR/reference/pdr_add_stencil.md).
   Each stencil is applied (multiplied) to the alpha channel of every
   drawing before summarising, so the stencil dimensions must match the
@@ -165,7 +165,7 @@ pdr_summarize_rgba(
 pdr_summarize_rgba(
   pd,
   summary_stat = "px",
-  stencils = pdr_stencil_full_body$pdr_data[1:2]
+  stencils = pdr_stencil_mird$pdr_data[1:2]
 )
 #> # A tibble: 50 × 8
 #>    id              pdr_data     sex     age duration  pain pdr_data_Back_head_px
