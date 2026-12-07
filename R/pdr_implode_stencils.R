@@ -32,10 +32,10 @@
 #' @export
 #' @examples
 #' \donttest{
-#' pdr_stencil_full_body |>
+#' pdr_stencil_mird |>
 #'   dplyr::summarise(pdr_data = pdr_implode_stencils(pdr_data))
 #'
-#' pdr_stencil_full_body |>
+#' pdr_stencil_mird |>
 #'   dplyr::mutate(
 #'     view = ifelse(stringr::str_detect(id, "^Back_|^Mid_back"), "Back", "Front")
 #'   ) |>

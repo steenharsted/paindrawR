@@ -44,7 +44,7 @@
 #' }
 #' @source Built from the files in `data-raw/regions_of_full_body_template/`
 #'   by `data-raw/DATASET.R`.
-"pdr_stencil_full_body"
+"pdr_stencil_mird"
 
 #' Example hand drawings of imagined pain (palmar view)
 #'
@@ -100,3 +100,33 @@
 #' @source Collected by the package authors; created in
 #'   `data-raw/pdr_example_zealand.R`.
 "pdr_example_zealand"
+
+#' Stencils for the Archimedes spiral drawing test
+#'
+#' Stencils for quantifying a drawn Archimedes spiral, as used in the
+#' well-known spiral drawing test for Parkinson's disease. Pixels drawn outside
+#' the template spiral are stratified by their distance from it into regions
+#' 1, 2 and 3, which can then be quantified with [pdr_summarize_rgba()].
+#'
+#' The template spiral is `spiral_0`. Regions 1 to 3 are progressively wider
+#' bands around it, so the further a pixel is from the template, the higher the
+#' region number. Each region is provided both as a band on its own
+#' (`spiral_1`, `spiral_2`, `spiral_3`) and cumulatively, including all regions
+#' below it (`spiral_1_and_below`, `spiral_2_and_below`,
+#' `spiral_3_and_below`). The matching background image is `bg_spiral.png` in
+#' `system.file("extdata", package = "paindrawR")`.
+#'
+#' The stencil approach to quantifying spiral drawings is specific to
+#' paindrawR and has not been clinically validated.
+#'
+#' @format A pdr_tibble (tibble) with 7 rows and 2 columns:
+#' \describe{
+#'   \item{pdr_data}{pdr_list column with one pdr_drawing per stencil,
+#'     including `.rgba`, `.stencil` and `.stencil_inverted` (see
+#'     [pdr_add_stencil()]).}
+#'   \item{id}{Character. Stencil name: `"spiral_0"` (the template spiral),
+#'     `"spiral_1"` to `"spiral_3"` (individual regions), and
+#'     `"spiral_1_and_below"` to `"spiral_3_and_below"` (cumulative regions).}
+#' }
+#' @source Generated from code in `stencils/bg_spiral/create_spirals.R`.
+"pdr_stencil_spiral"

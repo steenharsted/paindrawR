@@ -367,7 +367,7 @@ test_that("a NULL drawing gives NA for px and area_prop", {
 #   full <- pdr_summarize_rgba(
 #     ex,
 #     summary_stat = "px",
-#     stencils = pdr_stencil_full_body$pdr_data[1:2]
+#     stencils = pdr_stencil_mird$pdr_data[1:2]
 #   )
 #   expect_equal(ncol(full), ncol(ex) + 2)
 # })

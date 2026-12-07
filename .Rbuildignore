@@ -12,6 +12,7 @@
 ^todo_paindrawR$
 ^wip$
 ^schema$
+^stencils$
 ^\.github$
 ^codecov\.yml$
 ^cran-comments\.md$

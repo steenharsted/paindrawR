@@ -153,9 +153,9 @@ test_that("apply_stencil works with stencils from pdr_add_stencil", {
 })
 
 test_that("apply_stencil works on rendered example data with the full body stencils", {
-  skip_if_not(nrow(pdr_stencil_full_body) >= 1)
+  skip_if_not(nrow(pdr_stencil_mird) >= 1)
   rgba_data <- suppressMessages(pdr_add_rgba(pdr_example_data$pdr_data[1:2]))
-  stencil <- pdr_stencil_full_body$pdr_data[1]
+  stencil <- pdr_stencil_mird$pdr_data[1]
   dim_st <- dim(stencil[[1]]$.stencil)
   skip_if_not(identical(dim_st, dim(rgba_data[[1]]$.rgba)[1:2]))
 

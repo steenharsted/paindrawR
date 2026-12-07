@@ -37,7 +37,7 @@ still to be decided. Requires \code{stencil}.
 \item a single matrix,
 \item a list of matrices, or
 \item a pdr_list in which every pdr_drawing has a \code{.stencil} element (see
-\code{\link[=pdr_add_stencil]{pdr_add_stencil()}}), e.g. \code{pdr_stencil_full_body$pdr_data}.
+\code{\link[=pdr_add_stencil]{pdr_add_stencil()}}), e.g. \code{pdr_stencil_mird$pdr_data}.
 }
 
 The length must be 1 (the stencil is used for every drawing) or equal to
@@ -69,7 +69,7 @@ pdr_example_data[1:2, ] |>
     pdr_data = pdr_add_rgba(pdr_data) |>
       pdr_modify_rgba(
         op = "apply_stencil",
-        stencil = pdr_stencil_full_body$pdr_data[1]
+        stencil = pdr_stencil_mird$pdr_data[1]
       )
   ) |>
   pdr_plot_rgba()

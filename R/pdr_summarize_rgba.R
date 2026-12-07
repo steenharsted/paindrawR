@@ -38,7 +38,7 @@
 #'   all drawn pixels. Use e.g. `c(0.5, 1)` to restrict to heavily drawn pixels.
 #' @param stencils Optional pdr_list in which each element has a `.stencil`
 #'   (a height x width matrix of 0/1) and an `.id`, e.g. the list-column
-#'   `pdr_stencil_full_body$pdr_data` or a list built with [pdr_add_stencil()]. Each stencil is applied
+#'   `pdr_stencil_mird$pdr_data` or a list built with [pdr_add_stencil()]. Each stencil is applied
 #'   (multiplied) to the alpha channel of every drawing before summarising, so
 #'   the stencil dimensions must match the drawings. Defaults to `NULL`
 #'   (no stencil). Note that this is deliberately plural and differs from
@@ -81,7 +81,7 @@
 #' pdr_summarize_rgba(
 #'   pd,
 #'   summary_stat = "px",
-#'   stencils = pdr_stencil_full_body$pdr_data[1:2]
+#'   stencils = pdr_stencil_mird$pdr_data[1:2]
 #' )
 pdr_summarize_rgba <- function(.data, pdr_col = pdr_data, summary_stat = "seven", alpha_range = c(0, 1), stencils = NULL, inverted_stencil = FALSE) {
   ############################

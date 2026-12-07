@@ -43,7 +43,7 @@ pdr_xa <- pdr_xa |>
   )
 
 # This is a bit quirky ... but necessary to ensure the variable is named correctly in rda:
-var_name <- "pdr_stencil_full_body"
+var_name <- "pdr_stencil_mird"
 assign(var_name, pdr_xa)
 do.call(
   save,

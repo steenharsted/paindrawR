@@ -30,10 +30,10 @@
 #' @export
 #' @examples
 #' \donttest{
-#' pdr_stencil_full_body[1:2, ] |>
+#' pdr_stencil_mird[1:2, ] |>
 #'   pdr_plot_stencil(pdr_data)
 #'
-#' pdr_stencil_full_body[1:2, ] |>
+#' pdr_stencil_mird[1:2, ] |>
 #'   pdr_plot_stencil(
 #'     pdr_data,
 #'     background_image = pdr_example_file("bg_full_body.png"),

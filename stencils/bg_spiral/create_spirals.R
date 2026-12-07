@@ -1,4 +1,12 @@
-# Genereate coords
+# The spiral background/template is different from other backgrounds/templates
+# In the sense that it and the stencils are geneated purely from code
+# The file
+#
+#  Create the bg_spiral.png and places it in inst/extdata
+#  Create the .png files needed for the spiral stencils
+#  These are named after pixel-width outside the base spiral
+
+# Genereate coords for spiral
 library(tidyverse)
 
 # for some fixed real a, b
@@ -8,115 +16,162 @@ theta <- seq(0, 6 * pi, 0.01)
 r <- a + b * theta
 df <- tibble(x = r * cos(theta), y = r * sin(theta)) # Cartesian coords
 
-df
+spiral_bg <- ggplot(df, aes(x, y)) +
+  geom_path(col = 'black', linewidth = 0.5, lineend = "round") +
+  coord_equal(xlim = c(-65, 75), ylim = c(-70, 65)) +
+  theme_void() +
+  theme(plot.background = element_rect(fill = "white", color = "white"))
 
-ggplot(df, aes(x, y)) +
-  geom_point(col = 'black') +
-  coord_equal() +
+spiral_bg
+
+# Save it as the background
+ggsave(
+  filename = "inst/extdata/bg_spiral.png",
+  plot = spiral_bg,
+  width = 500,
+  height = 500,
+  units = "px"
+)
+
+# Create same spiral, but with transparent background
+# Save it in stencils/bg_spiral
+spiral_0 <- ggplot(df, aes(x, y)) +
+  geom_path(col = 'black', linewidth = 0.5, lineend = "round") +
+  coord_equal(xlim = c(-65, 75), ylim = c(-70, 65)) +
   theme_void()
 
+spiral_0
 
-# Mock data that ends close to staring point
+# Save it as the background
+ggsave(
+  filename = "stencils/bg_spiral/spiral_0.png",
+  plot = spiral_0,
+  width = 500,
+  height = 500,
+  units = "px"
+)
 
-# add a row_number
-df1 <- df |>
-  mutate(row = row_number())
+
+# Create a spiral with transparent background and a wider stroke
+# Save it in stencils/bg_spiral
+
+spiral_1 <- ggplot(df, aes(x, y)) +
+  geom_path(col = 'black', linewidth = 2.5, lineend = "round") +
+  coord_equal(xlim = c(-65, 75), ylim = c(-70, 65)) +
+  theme_void()
+
+spiral_1
+
+ggsave(
+  filename = "stencils/bg_spiral/spiral_1.png",
+  plot = spiral_1,
+  width = 500,
+  height = 500,
+  units = "px"
+)
 
 
-# Create a flipped data
-df2 <- df1 |>
-  mutate(row = row + max(row)) |>
-  arrange(desc(row)) |>
-  mutate(row = row_number() + max(df1$row))
+# Create a spiral with transparent background and even wider stroke
+# Save it in stencils/bg_spiral
 
-# move the flipped data a tiny bit up
-df2_moved <- df2 |>
+spiral_2 <- ggplot(df, aes(x, y)) +
+  geom_path(col = 'black', linewidth = 4.5, lineend = "round") +
+  coord_equal(xlim = c(-65, 75), ylim = c(-70, 65)) +
+  theme_void()
+
+spiral_2
+
+ggsave(
+  filename = "stencils/bg_spiral/spiral_2.png",
+  plot = spiral_2,
+  width = 500,
+  height = 500,
+  units = "px"
+)
+
+
+# Create a spiral with transparent background and even wider stroke
+# Save it in stencils/bg_spiral
+
+spiral_3 <- ggplot(df, aes(x, y)) +
+  geom_path(col = 'black', linewidth = 7, lineend = "round") +
+  coord_equal(xlim = c(-65, 75), ylim = c(-70, 65)) +
+  theme_void()
+
+spiral_3
+
+ggsave(
+  filename = "stencils/bg_spiral/spiral_3.png",
+  plot = spiral_3,
+  width = 500,
+  height = 500,
+  units = "px"
+)
+
+
+# Create Stencils
+## We import the .pngs and subtract the preceding stencils from each other
+## e.g.
+## 0 is as is
+## 0 is subtracted from 1
+## 1 is then subtracted from 2 etc.
+
+files <- list.files("stencils/bg_spiral", pattern = ".png")
+
+pdr_stencil_scaffold <- pdr_import_png(paste0("stencils/bg_spiral/", files))
+
+# First we trim high
+pdr_stencil_scaffold <- pdr_stencil_scaffold |>
   mutate(
-    y = y + 0.5,
-    x = x + 0.5
+    pdr_data = pdr_add_stencil(pdr_data)
   )
 
-# Alternative, generate data with theta multiplied
-# for some fixed real a, b
-a <- 2
-b <- 3
-theta <- seq(0, 6 * pi, 0.01)
-r <- a + b * theta
-df3 <- tibble(x = r * cos(theta) * 1.01, y = r * sin(theta) * 1.01) # Cartesian coords
+# Tjeck stencils
+pdr_stencil_scaffold |>
+  pdr_plot_stencil()
 
 
-ggplot(df1, aes(x, y)) +
-  geom_path(col = 'black', linewidth = 5) +
-  geom_path(data = df2_moved, col = 'blue', linewidth = 1) +
-  geom_path(data = df3, col = 'red', linewidth = 1) +
-  coord_equal() +
-  theme_void()
+# Now we load the .pngs again
+# And subtract the stencils from the level below to create the actual stencils
+pdr_stencil_spiral <- pdr_import_png(paste0("stencils/bg_spiral/", files))
 
 
-# Problems
-# df2 - adding same value causes outside line to cross inside line when
-# df3 - distance becomes greater as theta increases
-
-# lets try to moved it based on sign
-df4 <- df2 |>
-  mutate(
-    x = case_when(
-      x > 0 ~ x + 0.5,
-      x < 0 ~ x - 0.5,
-      .default = x
-    ),
-    y = case_when(
-      y > 0 ~ y + 0.5,
-      y < 0 ~ y - 0.5,
-      .default = y
+for (i in 1:3) {
+  pdr_stencil_spiral[1 + i, ] <- pdr_stencil_spiral[1 + i, ] |>
+    mutate(
+      pdr_data = pdr_modify_rgba(
+        pdr_data,
+        op = "multiply",
+        stencil = pdr_stencil_scaffold[i, ]$pdr_data,
+        inverted_stencil = TRUE
+      )
     )
+}
+
+pdr_stencil_spiral <- pdr_stencil_spiral |>
+  mutate(
+    pdr_data = pdr_add_stencil(pdr_data)
   )
 
 
-ggplot(df1, aes(x, y)) +
-  geom_path(col = 'black', linewidth = 5) +
-  #geom_path(data = df2_moved, col = 'blue', linewidth = 1) +
-  #geom_path(data = df3, col = 'red', linewidth = 1) +
-  geom_path(data = df4, col = 'green', linewidth = 1) +
-  coord_equal()
+# Finally we add scaffold stencils and rename them
+# They include the stecils from the regions below
+
+pdr_stencil_scaffold <- pdr_stencil_scaffold |>
+  mutate(
+    id = paste0("spiral_", row_number() - 1, "_and_below")
+  ) |>
+  filter_out(row_number() == 1) |>
+  mutate(
+    pdr_data = pdr_put_info(pdr_data, id, ".id")
+  )
 
 
-# Problem
-# df4 - jitter when x and y cross 0, otherwise reasonable
-
-# preliminary conclusion
-# spiral coords where the spiral is a polygon with constant width is hard...
-
-# 11/8 solution for now
-# Create .png as background image
-# use substraction method to remove pixels inside/outside background drawing
-# Then calculate area using pdr_get_alpha_area
-
-spiral_out <- ggplot(df1, aes(x, y)) +
-  geom_path(col = 'black', linewidth = 1.5, lineend = "round") +
-  coord_equal(xlim = c(-65, 75), ylim = c(-70, 65)) +
-  theme_void() +
-  theme(plot.background = element_rect(fill = "white", color = "white"))
-
-ggsave(
-  filename = "inst/extdata/spiral.png",
-  plot = spiral_out,
-  width = 500,
-  height = 500,
-  units = "px"
-)
+pdr_stencil_spiral <- pdr_stencil_spiral |>
+  full_join(pdr_stencil_scaffold)
 
 
-spiral_out_grey <- ggplot(df1, aes(x, y)) +
-  geom_path(col = 'grey50', linewidth = 1.5, lineend = "round") +
-  coord_equal(xlim = c(-65, 75), ylim = c(-70, 65)) +
-  theme_void() +
-  theme(plot.background = element_rect(fill = "white", color = "white"))
+pdr_stencil_spiral |> pdr_plot_stencil()
 
-ggsave(
-  filename = "inst/extdata/spiral_grey.png",
-  plot = spiral_out_grey,
-  width = 500,
-  height = 500,
-  units = "px"
-)
+
+usethis::use_data(pdr_stencil_spiral, overwrite = TRUE, compress = "bzip2")
