@@ -1,10 +1,10 @@
 # Stencils for the Archimedes spiral drawing test
 
 Stencils for quantifying a drawn Archimedes spiral, as used in the
-well-known spiral drawing test for Parkinson's disease. Pixels drawn
-outside the template spiral are stratified by their distance from it
-into regions 1, 2 and 3, plus a region `spiral_out` covering everything
-farther away. These can then be quantified with
+well-known spiral drawing test for Parkinson's disease. Each pixel of
+the image is classified by its distance from the template spiral, so
+that the amount drawn on, near, or far from the line can be quantified
+with
 [`pdr_summarize_rgba()`](https://steenharsted.github.io/paindrawR/reference/pdr_summarize_rgba.md).
 
 ## Usage
@@ -25,24 +25,34 @@ A pdr_tibble (tibble) with 8 rows and 2 columns:
 
 - id:
 
-  Character. Stencil name: `"spiral_0"` (the template spiral),
-  `"spiral_1"` to `"spiral_3"` (individual regions), `"spiral_out"`
-  (everything outside region 3), and `"spiral_1_and_below"` to
-  `"spiral_3_and_below"` (cumulative regions).
+  Character. Stencil name: `"spiral_line"` (the template spiral),
+  `"spiral_near"`, `"spiral_mid"` and `"spiral_far"` (equal-area
+  distance bands), `"spiral_outside"` (everything beyond the far band),
+  and `"spiral_within_near"`, `"spiral_within_mid"` and
+  `"spiral_within_far"` (line plus bands up to the named one).
 
 ## Source
 
-Generated from code in `stencils/bg_spiral/create_spirals.R`.
+Generated from code in `stencils/bg_spiral/create_spirals_distance.R`.
 
 ## Details
 
-The template spiral is `spiral_0`. Regions 1 to 3 are progressively
-wider bands around it, so the further a pixel is from the template, the
-higher the region number. Each region is provided both as a band on its
-own (`spiral_1`, `spiral_2`, `spiral_3`) and cumulatively, including all
-regions below it (`spiral_1_and_below`, `spiral_2_and_below`,
-`spiral_3_and_below`). `spiral_out` is the remainder of the image
-outside region 3. The matching background image is `bg_spiral.png` in
+`spiral_line` is the template spiral line itself. The area between the
+line and the midpoint to the neighbouring turn is split into three bands
+by distance from the line: `spiral_near`, `spiral_mid` and `spiral_far`.
+The band boundaries are chosen so the three bands cover the same number
+of pixels, which makes their values directly comparable; the bands
+therefore have equal area, not equal width. `spiral_outside` is
+everything farther away, mainly the area beyond the outermost turn and
+the image corners. Together these five stencils cover every pixel
+exactly once.
+
+The cumulative stencils `spiral_within_near`, `spiral_within_mid` and
+`spiral_within_far` contain the line plus all bands up to and including
+the named band. `spiral_within_far` is thus everything except
+`spiral_outside`.
+
+The matching background image is `bg_spiral.png` in
 `system.file("extdata", package = "paindrawR")`.
 
 The stencil approach to quantifying spiral drawings is specific to
