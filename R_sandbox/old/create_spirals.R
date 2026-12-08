@@ -58,7 +58,7 @@ ggsave(
 # Save it in stencils/bg_spiral
 
 spiral_1 <- ggplot(df, aes(x, y)) +
-  geom_path(col = 'black', linewidth = 2.87, lineend = "round") +
+  geom_path(col = 'black', linewidth = 2.833, lineend = "round") +
   coord_equal(xlim = c(-65, 75), ylim = c(-70, 65), expand = FALSE) +
   theme_void()
 
@@ -77,7 +77,7 @@ ggsave(
 # Save it in stencils/bg_spiral
 
 spiral_2 <- ggplot(df, aes(x, y)) +
-  geom_path(col = 'black', linewidth = 5.23, lineend = "round") +
+  geom_path(col = 'black', linewidth = 5.14, lineend = "round") +
   coord_equal(xlim = c(-65, 75), ylim = c(-70, 65), expand = FALSE) +
   theme_void()
 
@@ -181,6 +181,11 @@ pdr_stencil_spiral <- pdr_stencil_spiral |>
 
 pdr_stencil_spiral |> pdr_plot_stencil(include_id = TRUE)
 
+# Check that stencils 1 2 and 3 each cover the same area
+# I.e. they split the area between the spirals into three equally size groups
+pdr_stencil_spiral |> pdr_summarize_rgba(summary_stat = "area_prop")
+
+
 # Finally we add scaffold stencils and rename them
 # They include the stecils from the regions below
 
@@ -206,5 +211,6 @@ pdr_stencil_spiral <- pdr_stencil_spiral |>
 
 pdr_stencil_spiral |> pdr_plot_stencil(include_id = TRUE)
 
+pdr_stencil_spiral |> pdr_summarize_rgba(summary_stat = "area_prop")
 
 usethis::use_data(pdr_stencil_spiral, overwrite = TRUE, compress = "bzip2")

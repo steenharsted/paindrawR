@@ -10,33 +10,43 @@ A pdr_tibble (tibble) with 8 rows and 2 columns:
 \item{pdr_data}{pdr_list column with one pdr_drawing per stencil,
 including \code{.rgba}, \code{.stencil} and \code{.stencil_inverted} (see
 \code{\link[=pdr_add_stencil]{pdr_add_stencil()}}).}
-\item{id}{Character. Stencil name: \code{"spiral_0"} (the template spiral),
-\code{"spiral_1"} to \code{"spiral_3"} (individual regions),
-\code{"spiral_out"} (everything outside region 3), and
-\code{"spiral_1_and_below"} to \code{"spiral_3_and_below"} (cumulative regions).}
+\item{id}{Character. Stencil name: \code{"spiral_line"} (the template spiral),
+\code{"spiral_near"}, \code{"spiral_mid"} and \code{"spiral_far"} (equal-area
+distance bands), \code{"spiral_outside"} (everything beyond the far band),
+and \code{"spiral_within_near"}, \code{"spiral_within_mid"} and
+\code{"spiral_within_far"} (line plus bands up to the named one).}
 }
 }
 \source{
-Generated from code in \code{stencils/bg_spiral/create_spirals.R}.
+Generated from code in
+\code{stencils/bg_spiral/create_spirals_distance.R}.
 }
 \usage{
 pdr_stencil_spiral
 }
 \description{
 Stencils for quantifying a drawn Archimedes spiral, as used in the
-well-known spiral drawing test for Parkinson's disease. Pixels drawn outside
-the template spiral are stratified by their distance from it into regions
-1, 2 and 3, plus a region \code{spiral_out} covering everything farther away.
-These can then be quantified with \code{\link[=pdr_summarize_rgba]{pdr_summarize_rgba()}}.
+well-known spiral drawing test for Parkinson's disease. Each pixel of the
+image is classified by its distance from the template spiral, so that the
+amount drawn on, near, or far from the line can be quantified with
+\code{\link[=pdr_summarize_rgba]{pdr_summarize_rgba()}}.
 }
 \details{
-The template spiral is \code{spiral_0}. Regions 1 to 3 are progressively wider
-bands around it, so the further a pixel is from the template, the higher the
-region number. Each region is provided both as a band on its own
-(\code{spiral_1}, \code{spiral_2}, \code{spiral_3}) and cumulatively, including all regions
-below it (\code{spiral_1_and_below}, \code{spiral_2_and_below},
-\code{spiral_3_and_below}). \code{spiral_out} is the remainder of the image outside
-region 3. The matching background image is \code{bg_spiral.png} in
+\code{spiral_line} is the template spiral line itself. The area between the line
+and the midpoint to the neighbouring turn is split into three bands by
+distance from the line: \code{spiral_near}, \code{spiral_mid} and \code{spiral_far}. The
+band boundaries are chosen so the three bands cover the same number of
+pixels, which makes their values directly comparable; the bands therefore
+have equal area, not equal width. \code{spiral_outside} is everything farther
+away, mainly the area beyond the outermost turn and the image corners.
+Together these five stencils cover every pixel exactly once.
+
+The cumulative stencils \code{spiral_within_near}, \code{spiral_within_mid} and
+\code{spiral_within_far} contain the line plus all bands up to and including
+the named band. \code{spiral_within_far} is thus everything except
+\code{spiral_outside}.
+
+The matching background image is \code{bg_spiral.png} in
 \code{system.file("extdata", package = "paindrawR")}.
 
 The stencil approach to quantifying spiral drawings is specific to
