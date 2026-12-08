@@ -20,7 +20,7 @@ df <- tibble(x = r * cos(theta), y = r * sin(theta)) # Cartesian coords
 
 spiral_bg <- ggplot(df, aes(x, y)) +
   geom_path(col = 'black', linewidth = 0.5, lineend = "round") +
-  coord_equal(xlim = c(-65, 75), ylim = c(-70, 65)) +
+  coord_equal(xlim = c(-65, 75), ylim = c(-70, 65), expand = FALSE) +
   theme_void() +
   theme(plot.background = element_rect(fill = "white", color = "white"))
 
@@ -39,7 +39,7 @@ ggsave(
 # Save it in stencils/bg_spiral
 spiral_0 <- ggplot(df, aes(x, y)) +
   geom_path(col = 'black', linewidth = 0.5, lineend = "round") +
-  coord_equal(xlim = c(-65, 75), ylim = c(-70, 65)) +
+  coord_equal(xlim = c(-65, 75), ylim = c(-70, 65), expand = FALSE) +
   theme_void()
 
 spiral_0
@@ -58,8 +58,8 @@ ggsave(
 # Save it in stencils/bg_spiral
 
 spiral_1 <- ggplot(df, aes(x, y)) +
-  geom_path(col = 'black', linewidth = 2.5, lineend = "round") +
-  coord_equal(xlim = c(-65, 75), ylim = c(-70, 65)) +
+  geom_path(col = 'black', linewidth = 2.87, lineend = "round") +
+  coord_equal(xlim = c(-65, 75), ylim = c(-70, 65), expand = FALSE) +
   theme_void()
 
 spiral_1
@@ -77,8 +77,8 @@ ggsave(
 # Save it in stencils/bg_spiral
 
 spiral_2 <- ggplot(df, aes(x, y)) +
-  geom_path(col = 'black', linewidth = 4.5, lineend = "round") +
-  coord_equal(xlim = c(-65, 75), ylim = c(-70, 65)) +
+  geom_path(col = 'black', linewidth = 5.23, lineend = "round") +
+  coord_equal(xlim = c(-65, 75), ylim = c(-70, 65), expand = FALSE) +
   theme_void()
 
 spiral_2
@@ -96,8 +96,8 @@ ggsave(
 # Save it in stencils/bg_spiral
 
 spiral_3 <- ggplot(df, aes(x, y)) +
-  geom_path(col = 'black', linewidth = 7, lineend = "round") +
-  coord_equal(xlim = c(-65, 75), ylim = c(-70, 65)) +
+  geom_path(col = 'black', linewidth = 7.6, lineend = "round") +
+  coord_equal(xlim = c(-65, 75), ylim = c(-70, 65), expand = FALSE) +
   theme_void()
 
 spiral_3
@@ -120,7 +120,7 @@ spiral_99 <- ggplot(df, aes(x, y)) +
     col = 'black',
     fill = "black"
   ) +
-  coord_equal(xlim = c(-65, 75), ylim = c(-70, 65)) +
+  coord_equal(xlim = c(-65, 75), ylim = c(-70, 65), expand = FALSE) +
   theme_void()
 
 spiral_99
